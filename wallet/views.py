@@ -2,13 +2,14 @@ from django.db import transaction
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from accounts.permissions import IsBuyer
 
 from .models import Wallet
 from .serializers import TopUpSerializer, WalletSerializer
 
 
 class WalletView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyer]
 
     def get(self, request):
         wallet, _ = Wallet.objects.get_or_create(user=request.user)
@@ -16,7 +17,7 @@ class WalletView(APIView):
 
 
 class TopUpView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyer]
 
     def post(self, request):
         serializer = TopUpSerializer(data=request.data)

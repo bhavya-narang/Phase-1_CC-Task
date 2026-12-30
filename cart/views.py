@@ -4,6 +4,7 @@ from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from accounts.permissions import IsBuyer
 
 from items.models import Item
 
@@ -21,7 +22,7 @@ def get_cart(user):
 
 
 class CartView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyer]
 
     def get(self, request):
         cart = get_cart(request.user)
@@ -34,7 +35,7 @@ class CartView(APIView):
 
 
 class AddToCartView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyer]
 
     def post(self, request):
         serializer = AddToCartSerializer(data=request.data)
@@ -65,7 +66,7 @@ class AddToCartView(APIView):
 
 
 class CartItemDetailView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyer]
 
     def patch(self, request, item_id):
         serializer = UpdateQuantitySerializer(data=request.data)
