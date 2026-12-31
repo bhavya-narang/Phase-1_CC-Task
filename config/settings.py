@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'accounts',
     'wallet',
     'cart', 
+    'orders',
+    'django_filters',
 ]
 
 MIDDLEWARE = [

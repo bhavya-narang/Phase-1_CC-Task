@@ -46,7 +46,7 @@ class AddToCartView(APIView):
         cart = get_cart(request.user)
 
         with transaction.atomic():
-            item = get_object_or_404(Item.objects.select_for_update(), pk=item_id)
+            item = get_object_or_404(Item.objects.select_for_update().filter(is_active=True), pk=item_id)
             cart_item = CartItem.objects.filter(cart=cart, item=item).first()
             new_quantity = (cart_item.quantity if cart_item else 0) + quantity
 
